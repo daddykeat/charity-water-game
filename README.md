@@ -64,3 +64,15 @@ function intersects(a, b) {
     a.top > b.bottom
   );
 }
+```
+
+---
+
+## Release Notes
+
+### v0.1.0 - 2026-02-23
+
+- Added initial browser game implementation files.
+- Added base styling and interaction logic.
+- Updated project documentation.
+}
