@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hydration Hustle | charity: water</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot" aria-hidden="true"></div>
+      <div class="brand-text">
+        <div class="org">charity: water</div>
+        <div class="title">Hydration Hustle</div>
+      </div>
+    </div>
+
+    <div class="hud" aria-label="Game HUD">
+      <div class="hud-item">
+        <span class="label">Score</span>
+        <span id="score">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="label">Time</span>
+        <span id="time">30</span><span class="suffix">s</span>
+      </div>
+      <div class="hud-item">
+        <span class="label">Streak</span>
+        <span id="streak">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SPLASH -->
+    <section class="card" id="splash" aria-label="Start screen">
+      <h1>Deliver Clean Water. Earn Campus Rewards.</h1>
+      <p>
+        Catch clean drops in the yellow jerry can. Avoid polluted drops.
+        Fill the village progress bar to unlock rewards.
+      </p>
+
+      <div class="splash-row">
+        <div class="rules">
+          <div class="rule">
+            <span class="pill good">+10</span>
+            <span>Clean Drop</span>
+          </div>
+          <div class="rule">
+            <span class="pill bad">-5</span>
+            <span>Polluted Drop</span>
+          </div>
+          <div class="rule">
+            <span class="pill neutral">30s</span>
+            <span>Round Timer</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="ctrl-title">Controls</div>
+          <ul>
+            <li><strong>Desktop:</strong> ← → or A / D</li>
+            <li><strong>Mobile:</strong> drag the can</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button id="startBtn" class="btn-primary">Start Game</button>
+        <button id="howBtn" class="btn-ghost" type="button">How it works</button>
+      </div>
+
+      <p class="fineprint">
+        Prototype concept to raise awareness about clean water access.
+      </p>
+    </section>
+
+    <!-- GAME -->
+    <section class="game" aria-label="Game layout">
+      <div class="playfield-wrap">
+        <div class="playfield" id="playfield" aria-label="Playfield">
+          <!-- Objects are injected here -->
+          <div class="jerry" id="jerry" aria-label="Yellow jerry can">
+            <div class="jerry-handle" aria-hidden="true"></div>
+            <div class="jerry-cap" aria-hidden="true"></div>
+            <div class="jerry-mark" aria-hidden="true">cw</div>
+          </div>
+
+          <!-- Toasts / feedback -->
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+          <!-- Milestone popup -->
+          <div class="modal hidden" id="milestoneModal" role="dialog" aria-modal="true" aria-label="Milestone reached">
+            <div class="modal-card">
+              <div class="modal-badge">Milestone</div>
+              <h2 id="milestoneTitle">Nice!</h2>
+              <p id="milestoneText">You’re making progress.</p>
+              <button id="milestoneBtn" class="btn-primary">Keep going</button>
+            </div>
+          </div>
+
+          <!-- End screen -->
+          <div class="modal hidden" id="endModal" role="dialog" aria-modal="true" aria-label="Game ended">
+            <div class="modal-card">
+              <div class="modal-badge">Round Complete</div>
+              <h2 id="endTitle">Time’s up!</h2>
+              <div class="end-stats">
+                <div class="stat">
+                  <div class="stat-label">Final Score</div>
+                  <div class="stat-value" id="finalScore">0</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Village Impact</div>
+                  <div class="stat-value" id="finalProgress">0%</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Reward</div>
+                  <div class="stat-value" id="finalReward">Locked</div>
+                </div>
+              </div>
+
+              <div class="end-actions">
+                <button id="playAgainBtn" class="btn-primary">Play Again</button>
+                <a class="btn-link" href="https://www.charitywater.org/" target="_blank" rel="noopener">Learn more</a>
+              </div>
+
+              <p class="fineprint">
+                100% of public donations fund clean water projects.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-hint">
+          Tip: drag the can. Clean drops are blue, polluted are dark.
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Impact panel">
+        <div class="impact card-lite">
+          <div class="impact-row">
+            <div class="impact-label">Village Impact</div>
+            <div class="impact-value"><span id="progressText">0%</span></div>
+          </div>
+          <div class="bar" aria-label="Progress bar">
+            <div class="bar-fill" id="barFill" style="width:0%"></div>
+          </div>
+          <div class="impact-sub" id="impactMsg">
+            Collect clean drops to start delivering clean water.
+          </div>
+        </div>
+
+        <div class="rewards card-lite">
+          <div class="rewards-title">Campus Rewards</div>
+          <div class="reward-list">
+            <div class="reward" id="reward25">
+              <div class="reward-badge">25%</div>
+              <div class="reward-text">Sticker pack</div>
+              <div class="reward-lock">Locked</div>
+            </div>
+            <div class="reward" id="reward50">
+              <div class="reward-badge">50%</div>
+              <div class="reward-text">5% café discount</div>
+              <div class="reward-lock">Locked</div>
+            </div>
+            <div class="reward" id="reward75">
+              <div class="reward-badge">75%</div>
+              <div class="reward-text">Free drink add-on</div>
+              <div class="reward-lock">Locked</div>
+            </div>
+            <div class="reward" id="reward100">
+              <div class="reward-badge">100%</div>
+              <div class="reward-text">10% dining discount</div>
+              <div class="reward-lock">Locked</div>
+            </div>
+          </div>
+          <div class="rewards-note">
+            (Prototype) Rewards represent on-campus partnerships.
+          </div>
+        </div>
+
+        <div class="actions card-lite">
+          <button id="resetBtn" class="btn-ghost" type="button">Reset</button>
+          <button id="pauseBtn" class="btn-ghost" type="button">Pause</button>
+        </div>
+
+        <div class="about card-lite">
+          <div class="about-title">Why it matters</div>
+          <p>
+            Clean water access changes everything: health, education, and opportunity.
+            This game turns awareness into action through playful impact.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="card" id="how" hidden aria-label="How it works">
+      <h2>How it works</h2>
+      <ul class="how-list">
+        <li><strong>Catch clean drops</strong> to earn points and fill impact.</li>
+        <li><strong>Avoid polluted drops</strong> — they reduce score and progress.</li>
+        <li><strong>Milestones</strong> unlock campus rewards and show impact messages.</li>
+        <li><strong>End screen</strong> summarizes score + impact and links to charity: water.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Mission-driven prototype — awareness through play.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
