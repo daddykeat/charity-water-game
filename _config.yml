@@ -1,0 +1,7 @@
+title: Hydration Hustle
+description: "Mission-driven browser game prototype for charity: water."
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-github-metadata
+  - jekyll-seo-tag
+  - jekyll-coffeescript

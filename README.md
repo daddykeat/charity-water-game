@@ -70,6 +70,12 @@ function intersects(a, b) {
 
 ## Release Notes
 
+### v0.1.1 - 2026-02-23
+
+- Added GitHub Pages/Jekyll dependency configuration (`Gemfile`).
+- Added Jekyll site config with `jekyll-theme-primer` in `_config.yml`.
+- Pinned versions compatible with `github-pages`/Jekyll build environment.
+
 ### v0.1.0 - 2026-02-23
 
 - Added initial browser game implementation files.
